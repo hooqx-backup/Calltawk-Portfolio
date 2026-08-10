@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="favicon.png" type="image/png" />
   <title>CallTawk - Virtual Call Center in Minutes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -984,7 +985,7 @@
 
     .result-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1rem;
     }
 
@@ -1064,6 +1065,20 @@
       margin: 0;
       font-size: 2rem;
       letter-spacing: -0.06em;
+    }
+
+    .result-period {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: normal;
+      color: var(--muted);
+      margin-left: 0.2rem;
+    }
+
+    .result-setup {
+      margin: 0.3rem 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .result p {
@@ -2274,6 +2289,212 @@
         align-items: start;
       }
     }
+
+    /* ---- Sign-up / WhatsApp lead modal ---- */
+    body.signup-modal-locked {
+      overflow: hidden;
+    }
+
+    .signup-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      background: rgba(15, 10, 28, 0.6);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 260ms ease, visibility 260ms ease;
+    }
+
+    .signup-modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .signup-modal {
+      position: relative;
+      width: 100%;
+      max-width: 30rem;
+      max-height: calc(100vh - 2.4rem);
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 1.4rem;
+      padding: 2.4rem 2.2rem 2.2rem;
+      box-shadow: 0 40px 90px rgba(20, 10, 45, 0.45);
+      transform: translateY(18px) scale(0.97);
+      opacity: 0;
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 280ms ease;
+    }
+
+    .signup-modal-overlay.is-open .signup-modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .signup-modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      width: 2.15rem;
+      height: 2.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 0.6rem;
+      background: var(--accent-teal);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .signup-modal-close:hover {
+      background: #0d9488;
+      transform: scale(1.06);
+    }
+
+    .signup-modal-close svg {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+
+    .signup-modal h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      padding-right: 2rem;
+    }
+
+    .signup-modal-sub {
+      margin: 0 0 1.3rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .signup-field {
+      margin-bottom: 1.05rem;
+    }
+
+    .signup-field label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .signup-field input {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid rgba(23, 18, 31, 0.14);
+      border-radius: 0.7rem;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .signup-field input:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+    }
+
+    .signup-field input::placeholder {
+      color: rgba(98, 92, 114, 0.6);
+    }
+
+    .signup-phone-row {
+      display: flex;
+      gap: 0.55rem;
+    }
+
+    .signup-country-code {
+      flex: none;
+      width: 6.4rem;
+      padding: 0.75rem 0.5rem;
+      border: 1.5px solid rgba(23, 18, 31, 0.14);
+      border-radius: 0.7rem;
+      font: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .signup-country-code:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+    }
+
+    .signup-phone-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .signup-submit {
+      width: 100%;
+      margin-top: 0.3rem;
+      padding: 0.9rem 1rem;
+      border: none;
+      border-radius: 0.75rem;
+      background: #22c55e;
+      color: #fff;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+      box-shadow: 0 14px 30px rgba(34, 197, 94, 0.28);
+    }
+
+    .signup-submit:hover {
+      background: #16a34a;
+      transform: translateY(-2px);
+    }
+
+    .signup-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .signup-field.has-error input,
+    .signup-field.has-error .signup-country-code {
+      border-color: #dc2626;
+    }
+
+    .signup-field-error {
+      display: none;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: #dc2626;
+    }
+
+    .signup-field.has-error .signup-field-error {
+      display: block;
+    }
+
+    @media (max-width: 540px) {
+      .signup-modal {
+        padding: 2rem 1.4rem 1.8rem;
+        border-radius: 1.1rem;
+      }
+
+      .signup-modal h2 {
+        font-size: 1.4rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2341,7 +2562,7 @@
           <div class="dashboard-glow"></div>
           <div class="halo"></div>
           <div class="megaphone">
-            <img src="images/Banner.png" alt="Banner illustration" />
+            <img src="images/Banner.webp" alt="Banner illustration" />
           </div>
           <div class="stats">
             <div class="stat">
@@ -2551,7 +2772,7 @@
           </div>
         </div>
         <div class="rocket" aria-hidden="true">
-          <img src="images/black-caller.jpg" alt="" />
+          <img src="images/black-caller.webp" alt="" />
         </div>
       </div>
     </section>
@@ -2566,23 +2787,33 @@
 
     <section class="result-row">
       <article class="result">
-        <div class="kicker">Enterprise</div>
-        <h3>$35.00</h3>
-        <p>Up to 25000 Visitor, Hosting type Shared, 250 Gb Bandwidth, Imported SSL.</p>
-        <a class="learn" href="#contact">Choose plan →</a>
+        <div class="kicker">Starter</div>
+        <h3>AED 999<span class="result-period">/mo</span></h3>
+        <p class="result-setup">+ AED 1,000 one-time setup</p>
+        <p>5 FAQs, 300 24/7 inbound calls/mo, English support, 1 month recording storage.</p>
+        <a class="learn" href="pricing.html">Choose plan →</a>
       </article>
       <article class="result result-popular">
         <div class="popular-badge">Most Popular</div>
-        <div class="kicker">Standard</div>
-        <h3>$45.00</h3>
-        <p>Up to 25000 Visitor, Hosting type Shared, 250 Gb Bandwidth, Content Performance.</p>
-        <a class="learn" href="#contact">Choose plan →</a>
+        <div class="kicker">Professional</div>
+        <h3>AED 1,799<span class="result-period">/mo</span></h3>
+        <p class="result-setup">+ AED 1,500 one-time setup</p>
+        <p>15 FAQs, 600 24/7 inbound calls/mo, English &amp; Arabic, 3 month recording storage.</p>
+        <a class="learn" href="pricing.html">Choose plan →</a>
       </article>
       <article class="result">
-        <div class="kicker">Regular</div>
-        <h3>$55.00</h3>
-        <p>Up to 25000 Visitor, Hosting type Shared, 250 Gb Bandwidth.</p>
-        <a class="learn" href="#contact">Choose plan →</a>
+        <div class="kicker">Corporate</div>
+        <h3>AED 2,899<span class="result-period">/mo</span></h3>
+        <p class="result-setup">+ AED 2,000 one-time setup</p>
+        <p>30 FAQs, 900 24/7 inbound calls/mo, 4 languages, 6 month recording storage.</p>
+        <a class="learn" href="pricing.html">Choose plan →</a>
+      </article>
+      <article class="result">
+        <div class="kicker">Enterprise</div>
+        <h3>AED 3,999<span class="result-period">/mo</span></h3>
+        <p class="result-setup">+ AED 2,500 one-time setup</p>
+        <p>50 FAQs, 1,500 24/7 inbound calls/mo, dedicated account manager &amp; integrations.</p>
+        <a class="learn" href="pricing.html">Choose plan →</a>
       </article>
     </section>
 
@@ -2597,7 +2828,7 @@
     </section>
 
     <div class="footer-shell">
-      <img class="footer-flyer" src="images/footer-flyer.png" alt="Conversations that move business forward" />
+      <img class="footer-flyer" src="images/footer-flyer.webp" alt="Conversations that move business forward" />
 
       <footer class="site-footer">
       <div class="footer-inner">
@@ -2812,6 +3043,164 @@
       onScroll();
       btn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+
+    (function () {
+      var WHATSAPP_NUMBER = '917003634890';
+      var TRIGGER_TEXT = 'get started';
+
+      var countries = [
+        { code: '91', flag: '🇮🇳' },
+        { code: '971', flag: '🇦🇪' },
+        { code: '1', flag: '🇺🇸' },
+        { code: '44', flag: '🇬🇧' },
+        { code: '966', flag: '🇸🇦' },
+        { code: '92', flag: '🇵🇰' },
+        { code: '880', flag: '🇧🇩' },
+        { code: '65', flag: '🇸🇬' }
+      ];
+
+      var overlay = document.getElementById('signupModalOverlay');
+      if (!overlay) {
+        var countryOptions = countries.map(function (c, i) {
+          return '<option value="' + c.code + '"' + (i === 0 ? ' selected' : '') + '>' + c.flag + ' +' + c.code + '</option>';
+        }).join('');
+
+        var markup =
+          '<div class="signup-modal-overlay" id="signupModalOverlay" aria-hidden="true">' +
+            '<div class="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signupModalTitle">' +
+              '<button type="button" class="signup-modal-close" id="signupModalClose" aria-label="Close">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>' +
+              '</button>' +
+              '<h2 id="signupModalTitle">Sign Up and Experience</h2>' +
+              '<p class="signup-modal-sub">Sign-up today to experience CallTawk</p>' +
+              '<form id="signupModalForm" novalidate>' +
+                '<div class="signup-field" data-field="businessName">' +
+                  '<label for="signupBusinessName">Business Name</label>' +
+                  '<input type="text" id="signupBusinessName" name="businessName" placeholder="Business Name" autocomplete="organization" />' +
+                  '<span class="signup-field-error">Please enter your business name.</span>' +
+                '</div>' +
+                '<div class="signup-field" data-field="email">' +
+                  '<label for="signupEmail">Email Address</label>' +
+                  '<input type="email" id="signupEmail" name="email" placeholder="Email Address" autocomplete="email" />' +
+                  '<span class="signup-field-error">Please enter a valid email address.</span>' +
+                '</div>' +
+                '<div class="signup-field" data-field="phone">' +
+                  '<label for="signupPhone">Phone Number</label>' +
+                  '<div class="signup-phone-row">' +
+                    '<select class="signup-country-code" id="signupCountryCode" aria-label="Country code">' + countryOptions + '</select>' +
+                    '<input type="tel" id="signupPhone" name="phone" placeholder="Phone Number" autocomplete="tel" />' +
+                  '</div>' +
+                  '<span class="signup-field-error">Please enter a valid phone number.</span>' +
+                '</div>' +
+                '<button type="submit" class="signup-submit" id="signupSubmitBtn">Create A Free Account</button>' +
+              '</form>' +
+            '</div>' +
+          '</div>';
+
+        document.body.insertAdjacentHTML('beforeend', markup);
+        overlay = document.getElementById('signupModalOverlay');
+      }
+
+      var closeBtn = document.getElementById('signupModalClose');
+      var form = document.getElementById('signupModalForm');
+      var submitBtn = document.getElementById('signupSubmitBtn');
+      var lastFocused = null;
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('signup-modal-locked');
+        var firstField = document.getElementById('signupBusinessName');
+        if (firstField) setTimeout(function () { firstField.focus(); }, 300);
+      }
+
+      function closeModal() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('signup-modal-locked');
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+
+      overlay.addEventListener('click', function (event) {
+        if (event.target === overlay) closeModal();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+      });
+
+      document.addEventListener('click', function (event) {
+        if (!(event.target instanceof Element)) return;
+        var trigger = event.target.closest('a.cta, button.cta');
+        if (!trigger) {
+          var candidate = event.target.closest('a, button');
+          if (candidate && candidate.textContent.trim().toLowerCase() === TRIGGER_TEXT) trigger = candidate;
+        }
+        if (!trigger || trigger.closest('.signup-modal')) return;
+        event.preventDefault();
+        openModal();
+      });
+
+      function setFieldError(field, hasError) {
+        field.classList.toggle('has-error', hasError);
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function isValidPhone(value) {
+        return /^[0-9]{6,14}$/.test(value.replace(/[\s-]/g, ''));
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var nameField = form.querySelector('[data-field="businessName"]');
+        var emailField = form.querySelector('[data-field="email"]');
+        var phoneField = form.querySelector('[data-field="phone"]');
+        var nameInput = document.getElementById('signupBusinessName');
+        var emailInput = document.getElementById('signupEmail');
+        var phoneInput = document.getElementById('signupPhone');
+        var countrySelect = document.getElementById('signupCountryCode');
+
+        var nameOk = nameInput.value.trim().length > 1;
+        var emailOk = isValidEmail(emailInput.value.trim());
+        var phoneOk = isValidPhone(phoneInput.value.trim());
+
+        setFieldError(nameField, !nameOk);
+        setFieldError(emailField, !emailOk);
+        setFieldError(phoneField, !phoneOk);
+
+        if (!nameOk || !emailOk || !phoneOk) {
+          var firstInvalid = form.querySelector('.has-error input, .has-error select');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        var message = 'New Sign Up Request from CallTawk website%0A%0A' +
+          'Business Name: ' + encodeURIComponent(nameInput.value.trim()) + '%0A' +
+          'Email: ' + encodeURIComponent(emailInput.value.trim()) + '%0A' +
+          'Phone: ' + encodeURIComponent('+' + countrySelect.value + ' ' + phoneInput.value.trim());
+
+        var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + message;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Opening WhatsApp…';
+
+        window.open(waUrl, '_blank', 'noopener');
+
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create A Free Account';
+          form.reset();
+          closeModal();
+        }, 600);
       });
     })();
 

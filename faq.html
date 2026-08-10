@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="favicon.png" type="image/png" />
   <title>FAQs - CallTawk Virtual Call Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -132,6 +133,11 @@
       --card: rgba(255, 255, 255, 0.72);
       --border: rgba(124, 58, 237, 0.14);
       --shadow: 0 20px 60px rgba(68, 42, 122, 0.12);
+      --accent-coral: #f97316;
+      --accent-teal: #14b8a6;
+      --accent-rose: #ec4899;
+      --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * {
@@ -376,6 +382,7 @@
     }
 
     .cta {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -384,17 +391,39 @@
       border-radius: 999px;
       border: 0;
       color: #fff;
-      background: linear-gradient(135deg, var(--purple) 0%, #8a56ff 50%, #5b21b6 100%);
+      background: linear-gradient(135deg, var(--purple) 0%, #8a56ff 48%, #5b21b6 100%);
       box-shadow: 0 12px 28px rgba(124, 58, 237, 0.28);
       text-decoration: none;
       font-weight: 700;
       white-space: nowrap;
-      transition: transform 180ms ease, box-shadow 180ms ease;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: -60% auto -60% -45%;
+      width: 36%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: rotate(18deg) translateX(-150%);
+      transition: transform 600ms var(--ease-out);
+      pointer-events: none;
     }
 
     .cta:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       box-shadow: 0 18px 34px rgba(124, 58, 237, 0.34);
+      filter: saturate(1.05);
+    }
+
+    .cta:hover::after {
+      transform: rotate(18deg) translateX(420%);
+    }
+
+    .cta:active {
+      transform: translateY(0) scale(0.98);
     }
 
     .hero {
@@ -403,6 +432,31 @@
       gap: 2rem;
       align-items: center;
       padding: 5rem 0 2rem;
+    }
+
+    .hero-copy > *,
+    .hero-panel,
+    .topbar {
+      will-change: opacity, translate, filter;
+    }
+
+    body.is-loaded .topbar {
+      animation: page-drop-in 640ms var(--ease-spring) both;
+    }
+
+    body.is-loaded .hero-copy > * {
+      opacity: 0;
+      animation: page-rise 780ms var(--ease-spring) both;
+    }
+
+    body.is-loaded .hero-copy > :nth-child(1) { animation-delay: 80ms; }
+    body.is-loaded .hero-copy > :nth-child(2) { animation-delay: 180ms; }
+    body.is-loaded .hero-copy > :nth-child(3) { animation-delay: 280ms; }
+    body.is-loaded .hero-copy > :nth-child(4) { animation-delay: 380ms; }
+
+    body.is-loaded .hero-panel {
+      opacity: 0;
+      animation: panel-float-in 920ms var(--ease-spring) 240ms both;
     }
 
     .eyebrow {
@@ -419,6 +473,16 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 1rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 0.48rem;
+      height: 0.48rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-coral));
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+      flex: none;
     }
 
     h1 {
@@ -526,6 +590,18 @@
       text-decoration: none;
       font-weight: 700;
       box-shadow: 0 8px 20px rgba(68, 42, 122, 0.06);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124, 58, 237, 0.34);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 28px rgba(68, 42, 122, 0.12);
+    }
+
+    .secondary:active {
+      transform: translateY(0) scale(0.98);
     }
 
     .hero-panel {
@@ -637,8 +713,13 @@
       color: #fff;
       font-size: 1rem;
       background: linear-gradient(135deg, var(--purple) 0%, #af88ff 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
       flex: none;
     }
+
+    .stat:nth-child(2) .icon { background: linear-gradient(135deg, var(--accent-teal), #38bdf8); }
+    .stat:nth-child(3) .icon { background: linear-gradient(135deg, var(--accent-rose), #fb7185); }
+    .stat:nth-child(4) .icon { background: linear-gradient(135deg, var(--accent-coral), #facc15); color: #1f1238; }
 
     .stat strong {
       display: block;
@@ -677,6 +758,19 @@
       line-height: 1.6;
     }
 
+    .label-row p {
+      max-width: 35rem;
+      margin: 0;
+    }
+
+    .label-row h2,
+    .results h2,
+    .watch-head h2,
+    .how-head h2,
+    .feature-banner h3 {
+      text-wrap: balance;
+    }
+
     .logo-strip {
       margin-top: 1.8rem;
       padding: 1rem 0 0;
@@ -696,11 +790,19 @@
       display: grid;
       place-items: center;
       border-radius: 1rem;
-      background: rgba(255, 255, 255, 0.64);
+      background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(124, 58, 237, 0.08);
+      box-shadow: 0 10px 24px rgba(68, 42, 122, 0.06);
       font-weight: 800;
       color: #222;
       letter-spacing: -0.04em;
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .logo:hover {
+      transform: translateY(-3px);
+      border-color: rgba(20, 184, 166, 0.32);
+      box-shadow: 0 16px 32px rgba(20, 184, 166, 0.12);
     }
 
     .section {
@@ -720,30 +822,15 @@
       overflow: hidden;
       position: relative;
       text-align: center;
-      transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+      isolation: isolate;
+      transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease, background 260ms ease;
     }
 
-    .service.stagger {
-      opacity: 0;
-      translate: 0 30px;
-      transition: opacity 600ms ease, translate 600ms ease;
-    }
-
-    .service.stagger.is-visible {
-      opacity: 1;
-      translate: 0 0;
-    }
-
-    .service.stagger:nth-child(1) { transition-delay: 0ms; }
-    .service.stagger:nth-child(2) { transition-delay: 110ms; }
-    .service.stagger:nth-child(3) { transition-delay: 220ms; }
-    .service.stagger:nth-child(4) { transition-delay: 330ms; }
-    .service.stagger:nth-child(5) { transition-delay: 440ms; }
-    .service.stagger:nth-child(6) { transition-delay: 550ms; }
 
     .service:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 45px rgba(80, 52, 140, 0.16);
+      transform: translateY(-7px);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 24px 48px rgba(80, 52, 140, 0.16);
       border-color: rgba(124, 58, 237, 0.32);
     }
 
@@ -757,7 +844,14 @@
       right: -3rem;
       top: -2rem;
       filter: blur(4px);
+      pointer-events: none;
+      transition: opacity 260ms ease, scale 260ms ease;
       animation: float 10s ease-in-out infinite;
+    }
+
+    .service:hover::before {
+      opacity: 0.88;
+      scale: 1.08;
     }
 
     .service .card-art {
@@ -768,6 +862,13 @@
       border: 1px solid rgba(124, 58, 237, 0.1);
       position: relative;
       overflow: hidden;
+      transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+    }
+
+    .service:hover .card-art {
+      transform: translateY(-2px);
+      border-color: rgba(20, 184, 166, 0.26);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.52), 0 18px 30px rgba(80, 52, 140, 0.1);
     }
 
     .service .card-art-video {
@@ -782,6 +883,13 @@
       width: 85%;
       height: 85%;
       object-fit: contain;
+      transition: transform 300ms ease, filter 300ms ease;
+    }
+
+    .service:hover .card-art-video video,
+    .service:hover .card-art-video img {
+      transform: scale(1.045);
+      filter: saturate(1.05);
     }
 
     .service:nth-child(1) .card-art:not(.card-art-video)::before {
@@ -903,6 +1011,7 @@
       background:
         radial-gradient(circle at 18% 28%, rgba(255,255,255,0.22) 0 12%, transparent 13%),
         linear-gradient(135deg, #090712 0%, #17122b 48%, #3b145f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 24px 55px rgba(14, 8, 29, 0.24);
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -910,6 +1019,7 @@
       gap: 1.25rem;
       overflow: hidden;
       position: relative;
+      isolation: isolate;
     }
 
     .feature-banner::before {
@@ -922,6 +1032,29 @@
       background: radial-gradient(circle, rgba(176, 140, 255, 0.5) 0%, rgba(124, 58, 237, 0.12) 55%, transparent 74%);
       filter: blur(6px);
       animation: drift 11s ease-in-out infinite alternate;
+    }
+
+    .feature-banner::after,
+    .bottom-cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 0 38%, rgba(255, 255, 255, 0.16) 47%, transparent 58%);
+      translate: -85% 0;
+      transition: translate 900ms var(--ease-out);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .feature-banner:hover::after,
+    .bottom-cta:hover::after {
+      translate: 85% 0;
+    }
+
+    .feature-banner > *,
+    .bottom-cta > * {
+      position: relative;
+      z-index: 1;
     }
 
     .feature-banner h3 {
@@ -964,7 +1097,7 @@
 
     .result-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1rem;
     }
 
@@ -973,18 +1106,39 @@
       padding: 1.2rem;
       min-height: 9.5rem;
       position: relative;
-      transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+      overflow: hidden;
+      transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease, background 260ms ease;
+    }
+
+    .result::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--accent-teal), var(--accent-coral));
+      opacity: 0;
+      transition: opacity 220ms ease;
     }
 
     .result:hover {
       transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.86);
       box-shadow: 0 22px 45px rgba(80, 52, 140, 0.16);
       border-color: rgba(124, 58, 237, 0.32);
+    }
+
+    .result:hover::before,
+    .result-popular::before {
+      opacity: 1;
     }
 
     .result-popular {
       border: 2px solid var(--purple);
       margin-top: 0.7rem;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(246, 240, 255, 0.74));
+      box-shadow: 0 18px 42px rgba(124, 58, 237, 0.16);
     }
 
     .popular-badge {
@@ -1023,6 +1177,20 @@
       margin: 0;
       font-size: 2rem;
       letter-spacing: -0.06em;
+    }
+
+    .result-period {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: normal;
+      color: var(--muted);
+      margin-left: 0.2rem;
+    }
+
+    .result-setup {
+      margin: 0.3rem 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .result p {
@@ -1070,7 +1238,7 @@
       margin-top: 4rem;
       overflow: hidden;
       border-top: 1px solid rgba(124, 58, 237, 0.14);
-      background: rgba(255, 255, 255, 0.65);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(248, 245, 255, 0.94));
     }
 
     .footer-shell::after {
@@ -1088,6 +1256,7 @@
       display: block;
       width: 100%;
       height: auto;
+      filter: saturate(1.04) contrast(1.02);
     }
 
     .site-footer {
@@ -1355,20 +1524,65 @@
       50% { opacity: 1; transform: scale(1.04); }
     }
 
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-1rem, -0.6rem, 0) scale(1.08); }
+    }
+
     @keyframes glow {
       0%, 100% { transform: translateX(-50%) scale(0.96); opacity: 0.72; }
       50% { transform: translateX(-50%) scale(1.05); opacity: 1; }
     }
 
+    @keyframes page-rise {
+      from { opacity: 0; translate: 0 22px; filter: blur(12px); }
+      to { opacity: 1; translate: 0 0; filter: blur(0); }
+    }
+
+    @keyframes page-drop-in {
+      from { opacity: 0; translate: 0 -18px; filter: blur(10px); }
+      to { opacity: 1; translate: 0 0; filter: blur(0); }
+    }
+
+    @keyframes panel-float-in {
+      from { opacity: 0; translate: 28px 18px; scale: 0.97; filter: blur(14px); }
+      to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+    }
+
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 700ms ease, transform 700ms ease;
+      translate: 0 34px;
+      filter: blur(12px);
+      transition: opacity 820ms var(--ease-out), translate 820ms var(--ease-out), filter 820ms var(--ease-out);
+      will-change: opacity, translate, filter;
     }
 
     .reveal.is-visible {
       opacity: 1;
-      transform: none;
+      translate: 0 0;
+      filter: blur(0);
+    }
+
+    .motion-item {
+      opacity: 0;
+      translate: 0 24px;
+      filter: blur(10px);
+      transition:
+        opacity 740ms var(--ease-out),
+        translate 740ms var(--ease-out),
+        filter 740ms var(--ease-out),
+        transform 260ms ease,
+        box-shadow 260ms ease,
+        border-color 260ms ease;
+      transition-delay: var(--item-delay, 0ms);
+      will-change: opacity, translate, filter;
+    }
+
+    .reveal.is-visible .motion-item,
+    .motion-item.is-visible {
+      opacity: 1;
+      translate: 0 0;
+      filter: blur(0);
     }
 
     .scroll-top {
@@ -1599,6 +1813,13 @@
       font-weight: 600;
       font-size: 0.92rem;
       backdrop-filter: blur(6px);
+      transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+    }
+
+    .how-node:hover {
+      border-color: rgba(20, 184, 166, 0.45);
+      background: rgba(255, 255, 255, 0.075);
+      box-shadow: 0 14px 30px rgba(10, 6, 20, 0.16);
     }
 
     .how-col-right .how-node {
@@ -1639,7 +1860,17 @@
       color: #d8b4fe;
     }
 
+    .how-hub::before {
+      content: "";
+      position: absolute;
+      inset: -0.45rem;
+      border-radius: 1.55rem;
+      border: 1px solid rgba(20, 184, 166, 0.28);
+      animation: pulse 4.6s ease-in-out infinite;
+    }
+
     .how-hub svg {
+      position: relative;
       width: 1.9rem;
       height: 1.9rem;
     }
@@ -1906,6 +2137,13 @@
         transition-duration: 0.001ms !important;
         scroll-behavior: auto !important;
       }
+
+      .reveal,
+      .motion-item {
+        opacity: 1 !important;
+        translate: 0 0 !important;
+        filter: none !important;
+      }
     }
 
     @media (max-width: 1080px) {
@@ -2161,6 +2399,212 @@
       .bottom-cta {
         flex-direction: column;
         align-items: start;
+      }
+    }
+
+    /* ---- Sign-up / WhatsApp lead modal ---- */
+    body.signup-modal-locked {
+      overflow: hidden;
+    }
+
+    .signup-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      background: rgba(15, 10, 28, 0.6);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 260ms ease, visibility 260ms ease;
+    }
+
+    .signup-modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .signup-modal {
+      position: relative;
+      width: 100%;
+      max-width: 30rem;
+      max-height: calc(100vh - 2.4rem);
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 1.4rem;
+      padding: 2.4rem 2.2rem 2.2rem;
+      box-shadow: 0 40px 90px rgba(20, 10, 45, 0.45);
+      transform: translateY(18px) scale(0.97);
+      opacity: 0;
+      transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 280ms ease;
+    }
+
+    .signup-modal-overlay.is-open .signup-modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .signup-modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      width: 2.15rem;
+      height: 2.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 0.6rem;
+      background: var(--accent-teal);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .signup-modal-close:hover {
+      background: #0d9488;
+      transform: scale(1.06);
+    }
+
+    .signup-modal-close svg {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+
+    .signup-modal h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      padding-right: 2rem;
+    }
+
+    .signup-modal-sub {
+      margin: 0 0 1.3rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .signup-field {
+      margin-bottom: 1.05rem;
+    }
+
+    .signup-field label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .signup-field input {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid rgba(23, 18, 31, 0.14);
+      border-radius: 0.7rem;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .signup-field input:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+    }
+
+    .signup-field input::placeholder {
+      color: rgba(98, 92, 114, 0.6);
+    }
+
+    .signup-phone-row {
+      display: flex;
+      gap: 0.55rem;
+    }
+
+    .signup-country-code {
+      flex: none;
+      width: 6.4rem;
+      padding: 0.75rem 0.5rem;
+      border: 1.5px solid rgba(23, 18, 31, 0.14);
+      border-radius: 0.7rem;
+      font: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .signup-country-code:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+    }
+
+    .signup-phone-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .signup-submit {
+      width: 100%;
+      margin-top: 0.3rem;
+      padding: 0.9rem 1rem;
+      border: none;
+      border-radius: 0.75rem;
+      background: #22c55e;
+      color: #fff;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+      box-shadow: 0 14px 30px rgba(34, 197, 94, 0.28);
+    }
+
+    .signup-submit:hover {
+      background: #16a34a;
+      transform: translateY(-2px);
+    }
+
+    .signup-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .signup-field.has-error input,
+    .signup-field.has-error .signup-country-code {
+      border-color: #dc2626;
+    }
+
+    .signup-field-error {
+      display: none;
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: #dc2626;
+    }
+
+    .signup-field.has-error .signup-field-error {
+      display: block;
+    }
+
+    @media (max-width: 540px) {
+      .signup-modal {
+        padding: 2rem 1.4rem 1.8rem;
+        border-radius: 1.1rem;
+      }
+
+      .signup-modal h2 {
+        font-size: 1.4rem;
       }
     }
   
@@ -2481,7 +2925,7 @@
         <div class="nav-link-list">
           <a href="index.html#home">Home</a>
           <a href="about.html">About</a>
-          <a href="industries.html">Industries</a>
+          <a href="index.html#services">Industries</a>
           <a href="pricing.html">Pricing</a>
           <a href="faq.html" class="is-active" aria-current="page">FAQ's</a>
         </div>
@@ -2504,7 +2948,7 @@
 
     <section class="faq-hero">
       <div class="faq-hero-media" aria-hidden="true">
-        <img src="images/black%20girl.png" alt="" />
+        <img src="images/black%20girl.webp" alt="" />
       </div>
       <div class="faq-hero-inner">
         <div class="eyebrow">Support Center</div>
@@ -2684,7 +3128,7 @@
     </section>
 
     <div class="footer-shell">
-      <img class="footer-flyer" src="images/footer-flyer.png" alt="Conversations that move business forward" />
+      <img class="footer-flyer" src="images/footer-flyer.webp" alt="Conversations that move business forward" />
 
       <footer class="site-footer">
       <div class="footer-inner">
@@ -2720,7 +3164,7 @@
           <div class="footer-col">
             <h4>Discover</h4>
             <a href="pricing.html">Pricing</a>
-            <a href="industries.html">Industries</a>
+            <a href="index.html#services">Industries</a>
             <a href="faq.html">FAQ's</a>
           </div>
 
@@ -2903,8 +3347,216 @@
     })();
 
     (function () {
+      var WHATSAPP_NUMBER = '917003634890';
+      var TRIGGER_TEXT = 'get started';
+
+      var countries = [
+        { code: '91', flag: '🇮🇳' },
+        { code: '971', flag: '🇦🇪' },
+        { code: '1', flag: '🇺🇸' },
+        { code: '44', flag: '🇬🇧' },
+        { code: '966', flag: '🇸🇦' },
+        { code: '92', flag: '🇵🇰' },
+        { code: '880', flag: '🇧🇩' },
+        { code: '65', flag: '🇸🇬' }
+      ];
+
+      var overlay = document.getElementById('signupModalOverlay');
+      if (!overlay) {
+        var countryOptions = countries.map(function (c, i) {
+          return '<option value="' + c.code + '"' + (i === 0 ? ' selected' : '') + '>' + c.flag + ' +' + c.code + '</option>';
+        }).join('');
+
+        var markup =
+          '<div class="signup-modal-overlay" id="signupModalOverlay" aria-hidden="true">' +
+            '<div class="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signupModalTitle">' +
+              '<button type="button" class="signup-modal-close" id="signupModalClose" aria-label="Close">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>' +
+              '</button>' +
+              '<h2 id="signupModalTitle">Sign Up and Experience</h2>' +
+              '<p class="signup-modal-sub">Sign-up today to experience CallTawk</p>' +
+              '<form id="signupModalForm" novalidate>' +
+                '<div class="signup-field" data-field="businessName">' +
+                  '<label for="signupBusinessName">Business Name</label>' +
+                  '<input type="text" id="signupBusinessName" name="businessName" placeholder="Business Name" autocomplete="organization" />' +
+                  '<span class="signup-field-error">Please enter your business name.</span>' +
+                '</div>' +
+                '<div class="signup-field" data-field="email">' +
+                  '<label for="signupEmail">Email Address</label>' +
+                  '<input type="email" id="signupEmail" name="email" placeholder="Email Address" autocomplete="email" />' +
+                  '<span class="signup-field-error">Please enter a valid email address.</span>' +
+                '</div>' +
+                '<div class="signup-field" data-field="phone">' +
+                  '<label for="signupPhone">Phone Number</label>' +
+                  '<div class="signup-phone-row">' +
+                    '<select class="signup-country-code" id="signupCountryCode" aria-label="Country code">' + countryOptions + '</select>' +
+                    '<input type="tel" id="signupPhone" name="phone" placeholder="Phone Number" autocomplete="tel" />' +
+                  '</div>' +
+                  '<span class="signup-field-error">Please enter a valid phone number.</span>' +
+                '</div>' +
+                '<button type="submit" class="signup-submit" id="signupSubmitBtn">Create A Free Account</button>' +
+              '</form>' +
+            '</div>' +
+          '</div>';
+
+        document.body.insertAdjacentHTML('beforeend', markup);
+        overlay = document.getElementById('signupModalOverlay');
+      }
+
+      var closeBtn = document.getElementById('signupModalClose');
+      var form = document.getElementById('signupModalForm');
+      var submitBtn = document.getElementById('signupSubmitBtn');
+      var lastFocused = null;
+
+      function openModal() {
+        lastFocused = document.activeElement;
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('signup-modal-locked');
+        var firstField = document.getElementById('signupBusinessName');
+        if (firstField) setTimeout(function () { firstField.focus(); }, 300);
+      }
+
+      function closeModal() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('signup-modal-locked');
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+
+      overlay.addEventListener('click', function (event) {
+        if (event.target === overlay) closeModal();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+      });
+
+      document.addEventListener('click', function (event) {
+        if (!(event.target instanceof Element)) return;
+        var trigger = event.target.closest('a.cta, button.cta');
+        if (!trigger) {
+          var candidate = event.target.closest('a, button');
+          if (candidate && candidate.textContent.trim().toLowerCase() === TRIGGER_TEXT) trigger = candidate;
+        }
+        if (!trigger || trigger.closest('.signup-modal')) return;
+        event.preventDefault();
+        openModal();
+      });
+
+      function setFieldError(field, hasError) {
+        field.classList.toggle('has-error', hasError);
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function isValidPhone(value) {
+        return /^[0-9]{6,14}$/.test(value.replace(/[\s-]/g, ''));
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var nameField = form.querySelector('[data-field="businessName"]');
+        var emailField = form.querySelector('[data-field="email"]');
+        var phoneField = form.querySelector('[data-field="phone"]');
+        var nameInput = document.getElementById('signupBusinessName');
+        var emailInput = document.getElementById('signupEmail');
+        var phoneInput = document.getElementById('signupPhone');
+        var countrySelect = document.getElementById('signupCountryCode');
+
+        var nameOk = nameInput.value.trim().length > 1;
+        var emailOk = isValidEmail(emailInput.value.trim());
+        var phoneOk = isValidPhone(phoneInput.value.trim());
+
+        setFieldError(nameField, !nameOk);
+        setFieldError(emailField, !emailOk);
+        setFieldError(phoneField, !phoneOk);
+
+        if (!nameOk || !emailOk || !phoneOk) {
+          var firstInvalid = form.querySelector('.has-error input, .has-error select');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        var message = 'New Sign Up Request from CallTawk website%0A%0A' +
+          'Business Name: ' + encodeURIComponent(nameInput.value.trim()) + '%0A' +
+          'Email: ' + encodeURIComponent(emailInput.value.trim()) + '%0A' +
+          'Phone: ' + encodeURIComponent('+' + countrySelect.value + ' ' + phoneInput.value.trim());
+
+        var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + message;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Opening WhatsApp…';
+
+        window.open(waUrl, '_blank', 'noopener');
+
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create A Free Account';
+          form.reset();
+          closeModal();
+        }, 600);
+      });
+    })();
+
+    (function () {
       if (!('IntersectionObserver' in window)) return;
-      var targets = document.querySelectorAll('.section, .logo-strip');
+
+      var targetSelector = '.section, .logo-strip, .result-row, .footer-shell';
+      var targets = document.querySelectorAll(targetSelector);
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function each(list, callback) {
+        Array.prototype.forEach.call(list, callback);
+      }
+
+      function markItem(item, index, step) {
+        item.classList.add('motion-item');
+        item.style.setProperty('--item-delay', (index * step) + 'ms');
+      }
+
+      function directChildren(selector, step) {
+        each(document.querySelectorAll(selector), function (group) {
+          each(group.children, function (item, index) {
+            markItem(item, index, step);
+          });
+        });
+      }
+
+      function nestedItems(groupSelector, itemSelector, step) {
+        each(document.querySelectorAll(groupSelector), function (group) {
+          each(group.querySelectorAll(itemSelector), function (item, index) {
+            markItem(item, index, step);
+          });
+        });
+      }
+
+      directChildren('.label-row', 90);
+      directChildren('.feature-banner', 120);
+      directChildren('.bottom-cta', 110);
+      directChildren('.footer-top', 85);
+      directChildren('.footer-bottom', 70);
+      nestedItems('.services', '.service', 90);
+      nestedItems('.how-steps', '.how-step', 95);
+
+      nestedItems('.watch-panel', '.watch-head > *, .video-frame', 110);
+      nestedItems('.result-row', '.result', 110);
+
+      if (reduceMotion) {
+        each(targets, function (el) {
+          el.classList.add('reveal', 'is-visible');
+        });
+        each(document.querySelectorAll('.motion-item'), function (el) {
+          el.classList.add('is-visible');
+        });
+        return;
+      }
+
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -2912,47 +3564,47 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
-      targets.forEach(function (el) {
+      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+
+      each(targets, function (el) {
         el.classList.add('reveal');
         io.observe(el);
       });
     })();
 
     (function () {
-      if (!('IntersectionObserver' in window)) return;
-      var grid = document.querySelector('.services');
-      if (!grid) return;
-      var cards = grid.querySelectorAll('.service');
-      cards.forEach(function (card) { card.classList.add('stagger'); });
-
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            cards.forEach(function (card) { card.classList.add('is-visible'); });
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15 });
-      io.observe(grid);
-    })();
-
-    (function () {
       var loader = document.getElementById('pageLoader');
-      if (!loader) return;
+      if (!loader) {
+        document.body.classList.add('is-loaded');
+        return;
+      }
       var shownAt = Date.now();
       var minDisplay = 2600;
-      window.addEventListener('load', function () {
+      var finished = false;
+
+      function finishLoading() {
+        if (finished) return;
+        finished = true;
+        loader.classList.add('is-hidden');
+        document.body.classList.add('is-loaded');
+        if (window.startTypewriter) window.startTypewriter();
+      }
+
+      function queueFinish() {
         var elapsed = Date.now() - shownAt;
         var wait = Math.max(minDisplay - elapsed, 0);
-        setTimeout(function () {
-          loader.classList.add('is-hidden');
-          if (window.startTypewriter) window.startTypewriter();
-        }, wait);
-      });
+        setTimeout(finishLoading, wait);
+      }
+
+      if (document.readyState === 'complete') {
+        queueFinish();
+      } else {
+        window.addEventListener('load', queueFinish);
+      }
     })();
 
     setTimeout(function () {
+      document.body.classList.add('is-loaded');
       if (window.startTypewriter) window.startTypewriter();
     }, 4000);
 
@@ -3011,6 +3663,17 @@
       setTimeout(layout, 900);
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(layout);
+      }
+      if ('IntersectionObserver' in window) {
+        var flowObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            layout();
+            setTimeout(layout, 180);
+            flowObserver.disconnect();
+          });
+        }, { threshold: 0.2 });
+        flowObserver.observe(container);
       }
     })();
 
@@ -3107,7 +3770,7 @@
       }
 
       // Don't start the (slow) stagger timer until the page-loader has actually
-      // faded away — otherwise it can finish playing out while still hidden behind it.
+      // faded away, otherwise it can finish playing out while still hidden behind it.
       var loader = document.getElementById('pageLoader');
       if (loader && !loader.classList.contains('is-hidden')) {
         var mo = new MutationObserver(function () {
